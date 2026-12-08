@@ -21,6 +21,7 @@ import {
   type GateResult,
   type GateScreen,
 } from './publik';
+import {applyPublikCopy} from './copy';
 import {PublikSignIn} from './PublikSignIn';
 
 // As in AntiChatApp: the debug warning toast would sit on the gate's button.
@@ -55,6 +56,7 @@ export function PublikGate({
   children: ReactNode;
   onPassed?: (gate: GateResult) => void;
 }) {
+  useState(applyPublikCopy);
   const [shown, setShown] = useState<{
     screen: GateScreen;
     press: (a: GateAction) => void;

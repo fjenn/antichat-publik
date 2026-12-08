@@ -1,0 +1,35 @@
+// publik edition: the few lines of AntiChat's copy that are not true here (it
+// signs in with publik and can answer with publik's cloud models). The English
+// catalog is registered again with these lines replaced; every other string is
+// AntiChat's own. PublikGate applies it once, when the app starts.
+import {registerLocale} from '../antichat/locales';
+import shell from '../antichat/locales/en.json';
+import m6 from '../antichat/locales/en.m6.json';
+
+export const PUBLIK_COPY = {
+  footnote: 'Free on this phone. One download of about {{size}} sets it up.',
+  footnoteUnknown: 'Free on this phone. One download sets it up.',
+  never1: 'No chats sent to publik, unless you pick a cloud model',
+  footer:
+    'Signed in with publik, which counts when the app is opened. In airplane mode AntiChat keeps working on this phone. That is the simplest way to check.',
+};
+
+export function applyPublikCopy(): void {
+  registerLocale('en', {
+    ...shell,
+    ...m6,
+    firstRun: {
+      ...m6.firstRun,
+      footnote: PUBLIK_COPY.footnote,
+      footnoteUnknown: PUBLIK_COPY.footnoteUnknown,
+    },
+    settings: {
+      ...m6.settings,
+      privacy_: {
+        ...m6.settings.privacy_,
+        never1: PUBLIK_COPY.never1,
+        footer: PUBLIK_COPY.footer,
+      },
+    },
+  });
+}
