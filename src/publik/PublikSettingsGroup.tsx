@@ -1,26 +1,19 @@
-// publik edition: Settings > publik. The account, "Count app use" and Sign out.
+// publik edition: Settings > publik. The account, cloud use and Sign out.
 // Use is shown only as a share of the plan, never as money.
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {observer} from 'mobx-react';
 
 import type {SheetHandle} from '../antichat/ui/primitives';
-import {
-  ConfirmSheet,
-  Group,
-  Row,
-  ToggleRow,
-} from '../antichat/ui/settings/components';
+import {ConfirmSheet, Group, Row} from '../antichat/ui/settings/components';
 import {publikCloud} from './cloud';
 import {showGateAgain} from './PublikGate';
-import {countUse, setCountUse, signOut} from './publik';
+import {signOut} from './publik';
 
 export const SETTINGS_COPY = {
   title: 'publik',
   account: 'Account',
   signedIn: 'Signed in',
   used: 'Cloud use this month',
-  countUse: 'Count app use',
-  countUseHint: 'Tells publik when the app is opened. Never what you write.',
   signOut: 'Sign out',
   signOutTitle: 'Sign out of publik?',
   signOutMessage:
@@ -36,12 +29,8 @@ export async function signOutOfPublik(): Promise<void> {
 }
 
 export const PublikSettingsGroup = observer(function PublikSettings() {
-  const [counting, setCounting] = useState(true);
   const confirm = useRef<SheetHandle>(null);
   useEffect(() => {
-    countUse()
-      .then(setCounting)
-      .catch(() => undefined);
     publikCloud.refresh().catch(() => undefined);
   }, []);
   const used = publikCloud.usedPercent;
@@ -66,17 +55,6 @@ export const PublikSettingsGroup = observer(function PublikSettings() {
             value={`${Math.round(used)}%`}
           />
         ) : null}
-        <ToggleRow
-          testID="publik-count-use"
-          icon="data"
-          title={SETTINGS_COPY.countUse}
-          subtitle={SETTINGS_COPY.countUseHint}
-          value={counting}
-          onValueChange={on => {
-            setCounting(on);
-            setCountUse(on).catch(() => setCounting(!on));
-          }}
-        />
         <Row
           testID="publik-sign-out"
           title={SETTINGS_COPY.signOut}

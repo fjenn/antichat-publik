@@ -6,6 +6,7 @@ import {StyleSheet, View} from 'react-native';
 import {observer} from 'mobx-react';
 import {useUnistyles} from 'react-native-unistyles';
 
+import {modelCoordinator} from '../antichat/ui/models';
 import {Icon, PressableScale, Text} from '../antichat/ui/primitives';
 import {Group} from '../antichat/ui/settings/components';
 import {publikCloud, type CloudModel} from './cloud';
@@ -39,12 +40,24 @@ export const CloudModelsSection = observer(function CloudModels() {
           inUse={publikCloud.active && publikCloud.selectedId === model.id}
           disabled={off || publikCloud.isLocked(model.id)}
           locked={publikCloud.isLocked(model.id)}
-          onUse={() => publikCloud.select(model.id)}
+          onUse={() => pickCloudModel(model.id)}
         />
       ))}
     </Group>
   );
 });
+
+/**
+ * Picks a cloud model. During first run this also ends it (like the store's
+ * Use on a phone model), without starting a download nobody asked for.
+ */
+function pickCloudModel(id: string): void {
+  publikCloud.select(id);
+  const {prefs} = modelCoordinator();
+  if (!prefs.started) {
+    prefs.set({started: true, holdDownload: true});
+  }
+}
 
 export function CloudModelRow({
   model,

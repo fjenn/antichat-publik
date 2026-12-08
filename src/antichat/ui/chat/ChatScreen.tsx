@@ -44,11 +44,13 @@ import {registerVoiceUi} from '../voice';
 import {MemoryUpdatedNotice} from '../memory';
 import {openMemoryScreen} from '../../app/navigate';
 import {ModelNotices, SetupCard, useComposerReadiness} from '../onboarding';
+import {usePublikGreetingHint} from '../../../publik'; // publik edition
 import {TOP_BAR_HEIGHT, TopBar} from './TopBar';
 import {usePortValue} from './usePortValue';
 
 export const ChatScreen = observer(function Chat() {
   const t = useT();
+  const cloudActive = usePublikGreetingHint() !== null; // publik edition
   const navigation = useNavigation();
   const {theme, rt} = useUnistyles();
   const ports = getPorts();
@@ -240,11 +242,13 @@ export const ChatScreen = observer(function Chat() {
           {/* M6: first run (the one download card) and engine notices. */}
           <View style={styles.setup}>
             <ModelNotices />
-            <SetupCard
-              onOpenStorage={() =>
-                (navigation as any).navigate('Main', {screen: 'Storage'})
-              }
-            />
+            {cloudActive ? null /* publik edition */ : (
+              <SetupCard
+                onOpenStorage={() =>
+                  (navigation as any).navigate('Main', {screen: 'Storage'})
+                }
+              />
+            )}
           </View>
         </View>
       )}
