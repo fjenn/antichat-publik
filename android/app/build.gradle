@@ -93,7 +93,7 @@ android {
 
     namespace "com.pocketpal"
     defaultConfig {
-        applicationId "ai.antichat.app"
+        applicationId "ai.antichat.app.publik" // publik edition: installs beside AntiChat
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 11

@@ -5,6 +5,7 @@ import {StyleSheet} from 'react-native-unistyles';
 import {useT} from '../../../locales';
 import {ContextMenu, InlineError, Text} from '../../primitives';
 import {errorMessage} from '../format';
+import {PublikErrorExtra, publikErrorMessage} from '../../../../publik'; // publik edition
 import {ActionRow} from './ActionRow';
 import {AnswerExtras} from './AnswerExtras';
 import {MemoryUsedChip} from '../../memory';
@@ -127,7 +128,10 @@ export const AssistantMessage = memo(function Answer({
       {failed ? (
         <InlineError
           testID="answer-error"
-          message={errorMessage(message.error)}
+          message={
+            publikErrorMessage(message.error) ?? // publik edition
+            errorMessage(message.error)
+          }
           onRetry={
             message.error?.retryable === false
               ? undefined
@@ -136,6 +140,8 @@ export const AssistantMessage = memo(function Answer({
           style={hasText ? styles.errorAfterText : undefined}
         />
       ) : null}
+      {failed ? <PublikErrorExtra error={message.error} /> : null}
+      {/* publik edition: the one link of a publik error */}
       {done && hasText ? <ActionRow message={message} busy={busy} /> : null}
       {/* Web sources and the Connect card of this answer's tools. */}
       {done ? <AnswerExtras messageId={message.id} /> : null}

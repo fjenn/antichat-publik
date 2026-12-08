@@ -16,6 +16,7 @@ import {useModels} from './hooks';
 import {isInstalled, roleOf, type ModelLineup, type ModelRole} from './naming';
 import {modelCoordinator} from './shared';
 import type {ModelView} from '../../contracts';
+import {usePublikMenu} from '../../../publik'; // publik edition
 
 const MODEL_PREFIX = 'model:';
 const THINK = 'think';
@@ -115,7 +116,7 @@ export function useModelMenu(onManage: () => void): ModelMenuState {
       coordinator.choose(modelId === models.smart?.id ? 'auto' : modelId);
     }
   };
-  return {title, items, onSelect};
+  return usePublikMenu({title, items, onSelect}); // publik edition
 }
 
 export interface ModelMenuButtonProps {

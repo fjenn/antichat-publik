@@ -20,6 +20,7 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {gestureHandlerRootHOC} from './src/antichat/compat/gestureHandlerRootHOC';
 // ANTICHAT: our shell is mounted instead of upstream's navigation (see below).
 import {AntiChatGate} from './src/antichat/app';
+import {PublikGate, afterGate} from './src/publik'; // publik edition
 
 import {asrStore, purchaseStore, ttsStore, uiStore} from './src/store';
 import {useTheme} from './src/hooks';
@@ -329,10 +330,13 @@ const AppWithMigrationWrapper = observer(() => {
     return <HydrationHold />;
   }
   return (
-    <AppWithMigration>
-      {/* ANTICHAT: the AntiChat shell; upstream's App only on request in debug builds. */}
-      <AntiChatGate upstream={App} />
-    </AppWithMigration>
+    // publik edition: Sign in with publik before anything of the app.
+    <PublikGate onPassed={afterGate}>
+      <AppWithMigration>
+        {/* ANTICHAT: the AntiChat shell; upstream's App only on request in debug builds. */}
+        <AntiChatGate upstream={App} />
+      </AppWithMigration>
+    </PublikGate>
   );
 });
 

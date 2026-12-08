@@ -12,11 +12,13 @@ import {StyleSheet} from 'react-native-unistyles';
 import type {Starter} from '../../contracts';
 import {useT} from '../../locales';
 import {PressableScale, Text} from '../primitives';
+import {usePublikGreetingHint} from '../../../publik'; // publik edition
 
 /** The greeting in the middle of a chat that has not started. */
 export function Greeting({offline}: {offline: boolean}) {
   const t = useT();
   const reduceMotion = useReducedMotion();
+  const cloudHint = usePublikGreetingHint(); // publik edition
   // Stays in the middle of what the keyboard leaves free.
   const keyboard = useReanimatedKeyboardAnimation();
   const lifted = useAnimatedStyle(() => ({
@@ -36,7 +38,11 @@ export function Greeting({offline}: {offline: boolean}) {
         {t(offline ? 'shell.offlineGreeting' : 'shell.greeting')}
       </Text>
       <Text variant="callout" color="textSecondary" align="center">
-        {t(offline ? 'shell.offlineHint' : 'shell.greetingHint')}
+        {
+          offline
+            ? t('shell.offlineHint')
+            : (cloudHint ?? t('shell.greetingHint')) /* publik edition */
+        }
       </Text>
     </Animated.View>
   );

@@ -14,9 +14,12 @@ module.exports = function (api) {
     const relayUrl = process.env.ANTICHAT_RELAY_URL || '';
     // ANTICHAT: test builds that send crash reports (env ANTICHAT_DIAG_URL).
     const diagUrl = process.env.ANTICHAT_DIAG_URL || '';
-    return `${envName}:${isE2E}:${skipOnboarding}:${plusStoreGate}:${encodeURIComponent(relayUrl)}:${encodeURIComponent(diagUrl)}`;
+    // publik edition: the public app token (publik-app-token.txt) and the
+    // test-build switch that logs the publik self-test line.
+    const publik = require('./src/publik/buildFlags').publikBuildFlags();
+    return `${envName}:${isE2E}:${skipOnboarding}:${plusStoreGate}:${encodeURIComponent(relayUrl)}:${encodeURIComponent(diagUrl)}:${publik}`;
   });
-  const [envName, e2eFlag, skipFlag, gateFlag, relayFlag, diagFlag] =
+  const [envName, e2eFlag, skipFlag, gateFlag, relayFlag, diagFlag, ...publik] =
     cacheKey.split(':');
   const isTest = envName === 'test';
   const isE2E = e2eFlag === 'true';
@@ -37,6 +40,7 @@ module.exports = function (api) {
                 __PLUS_STORE_GATE__: plusStoreGate,
                 __ANTICHAT_RELAY_URL__: decodeURIComponent(relayFlag),
                 __ANTICHAT_DIAG_URL__: decodeURIComponent(diagFlag),
+                ...require('./src/publik/buildFlags').publikDefines(publik), // publik edition
               },
             ],
           ]

@@ -8,6 +8,7 @@ import {modelCoordinator, plainName, useModels} from '../models';
 import {Group, Row, SettingsPage} from './components';
 import {useOpen} from './navigation';
 import {openInAppBrowser} from './openLink';
+import {PublikSettingsGroup} from '../../../publik'; // publik edition
 
 /**
  * Settings, in the structure people know from ChatGPT: the app, then what
@@ -28,6 +29,7 @@ export const SettingsScreen = observer(function Settings() {
       : undefined;
   return (
     <SettingsPage testID="settings" title={t('settings.title')}>
+      <PublikSettingsGroup /> {/* publik edition */}
       <Group>
         <Row
           testID="settings-general"

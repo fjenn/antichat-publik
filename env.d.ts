@@ -3,6 +3,9 @@ declare const __E2E_SKIP_ONBOARDING__: boolean;
 declare const __PLUS_STORE_GATE__: boolean;
 declare const __ANTICHAT_RELAY_URL__: string | undefined;
 declare const __ANTICHAT_DIAG_URL__: string | undefined;
+// publik edition (src/publik/buildFlags.js)
+declare const __PUBLIK_APP_TOKEN__: string | undefined;
+declare const __PUBLIK_SELF_TEST__: boolean | undefined;
 
 declare module '@env' {
   export const FIREBASE_FUNCTIONS_URL: string;

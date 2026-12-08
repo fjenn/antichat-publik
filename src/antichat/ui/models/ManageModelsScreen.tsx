@@ -21,6 +21,7 @@ import {plainName, tagline} from './ModelMenu';
 import {ModelRow, type ModelRowAction} from './ModelRow';
 import {isArriving, isInstalled, roleOf, storeSections} from './naming';
 import {modelCoordinator} from './shared';
+import {CloudModelsSection, publikCloud} from '../../../publik'; // publik edition
 
 /**
  * The model store (Settings > Models, and "Manage models" in the model menu):
@@ -76,6 +77,7 @@ export const ManageModelsScreen = observer(function ManageModels() {
   const act = (model: ModelView, action: ModelRowAction) => {
     switch (action) {
       case 'use':
+        publikCloud.deselect(); // publik edition: back to the phone's model
         // Choosing the app's own pick hands the choice back to the app.
         coordinator.choose(
           model.id === models.smart?.id && prefs.automatic ? 'auto' : model.id,
@@ -122,7 +124,11 @@ export const ManageModelsScreen = observer(function ManageModels() {
         }
         tagline={tagline(t, role)}
         description={model.summary ?? tagline(t, role)}
-        inUse={model.id === activeModelId && model.state.status === 'loaded'}
+        inUse={
+          model.id === activeModelId &&
+          model.state.status === 'loaded' &&
+          !publikCloud.active // publik edition
+        }
         onAction={action => act(model, action)}
       />
     );
@@ -131,26 +137,22 @@ export const ManageModelsScreen = observer(function ManageModels() {
   return (
     <SettingsPage testID="models-page" title={t('models.title')}>
       <ModelNotices />
-
       <Group
         testID="models-recommended"
         title={t('models.store.recommended')}
         footer={t('models.store.recommendedHint')}>
         {sections.recommended.map(row)}
       </Group>
-
       {sections.faster.length > 0 ? (
         <Group testID="models-faster" title={t('models.store.faster')}>
           {sections.faster.map(row)}
         </Group>
       ) : null}
-
       {sections.smarter.length > 0 ? (
         <Group testID="models-smarter" title={t('models.store.smarter')}>
           {sections.smarter.map(row)}
         </Group>
       ) : null}
-
       {sections.unrestricted.length > 0 ? (
         <Group
           testID="models-unrestricted"
@@ -163,7 +165,7 @@ export const ManageModelsScreen = observer(function ManageModels() {
           {sections.unrestricted.map(row)}
         </Group>
       ) : null}
-
+      <CloudModelsSection /> {/* publik edition */}
       <Group footer={t('models.automaticHint')}>
         <ToggleRow
           testID="models-automatic"
@@ -178,7 +180,6 @@ export const ManageModelsScreen = observer(function ManageModels() {
           }
         />
       </Group>
-
       <Group>
         <Row
           testID="models-storage"
@@ -195,7 +196,6 @@ export const ManageModelsScreen = observer(function ManageModels() {
           onPress={() => open('PhoneCapabilities')}
         />
       </Group>
-
       <ModelDetailsSheet ref={details} model={selected} />
       <ConfirmSheet
         ref={confirmDelete}
