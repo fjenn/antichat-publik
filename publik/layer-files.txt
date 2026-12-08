@@ -3,3 +3,4 @@ publik/layer-files.txt
 publik/README.md
 publik/sync.sh
 publik-app-token.txt
+README.md

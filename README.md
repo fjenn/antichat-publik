@@ -1,8 +1,15 @@
-# AntiChat
+# AntiChat (publik edition)
 
 **A free, private ChatGPT-style AI that runs on your phone, iPhone and Android.**
 
-**Download:** [App Store](https://apps.apple.com/app/id6839470045) (iPhone) · [Android APK](https://github.com/fjenn/antichat/releases/latest/download/AntiChat.apk) (open it on your phone to install; updates install over it)
+This is AntiChat on [publik](https://publikhq.com/antichat): the same app as [fjenn/antichat](https://github.com/fjenn/antichat),
+plus **Sign in with publik** and **publik cloud models**. Local AI stays free and works offline; when a question needs
+more, pick a publik model (Fast, Balanced, Smart, Claude or Gemini) in the model menu and it answers through your
+publik account (new accounts get a 7-day free trial).
+
+**Download:** [Android APK](https://github.com/fjenn/antichat-publik/releases/latest/download/AntiChat-publik.apk) ·
+[iPhone IPA](https://github.com/fjenn/antichat-publik/releases/latest/download/AntiChat-publik.ipa) (install with
+[AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io)). It installs next to the normal AntiChat.
 
 AntiChat looks and feels like the chat apps you know, but the AI model runs on the phone itself. No account,
 no subscription, no ads, no tracking, and it keeps working in airplane mode. When you are online, it can also
@@ -23,6 +30,11 @@ search the web and use the apps you connect.
 - **Connectors** (optional): Gmail, Calendar, Notion and more through Composio, or your own MCP servers; AntiChat asks before it writes or sends anything.
 
 ## Privacy
+
+**publik edition:** the app opens with Sign in with publik and sends publik two usage events (app opened, still
+active every 30 minutes, with no content; Settings > publik > Count app use turns them off). When you pick a publik
+model, that chat's messages go through publik's servers to the model provider; local models never send your chats
+anywhere.
 
 AntiChat collects no data. Chats, memories, settings and models stay on your phone, and the developer never
 receives them. The app goes online only for what you ask for: downloading a model (Hugging Face), web search
