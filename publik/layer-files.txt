@@ -1,0 +1,4 @@
+.github/workflows/publik-sync.yml
+publik/layer-files.txt
+publik/README.md
+publik/sync.sh
