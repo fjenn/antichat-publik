@@ -18,47 +18,70 @@ interface MenuState {
   onSelect: (id: string) => void;
 }
 
-/** Pure: the menu with the cloud model in use (tests call it directly). */
+/** Cloud models listed in the menu; the rest are in Manage models. */
+const MENU_CLOUD_MAX = 4;
+
+/**
+ * Pure: the menu with publik's cloud models (tests call it directly). Signed
+ * in, outside a private chat, the menu lists the phone's model and a "publik
+ * cloud" section; picking one there switches to it.
+ */
 export function withCloud(state: MenuState, cloud: PublikCloud): MenuState {
   const onSelect = (id: string) => {
-    if (id === LOCAL || id.startsWith(MODEL_PREFIX)) {
+    if (id === LOCAL) {
       cloud.deselect();
+      return;
     }
     if (id.startsWith(CLOUD_PREFIX)) {
+      cloud.select(id.slice(CLOUD_PREFIX.length));
       return;
+    }
+    if (id.startsWith(MODEL_PREFIX)) {
+      cloud.deselect();
     }
     state.onSelect(id);
   };
-  const selected = cloud.selected;
-  if (!cloud.active || !selected) {
+  if (!cloud.key || cloud.isPrivate) {
     return {...state, onSelect};
   }
-  const local = state.items
+  const selected = cloud.active ? cloud.selected : null;
+  const phone = state.items
     .filter(item => item.id.startsWith(MODEL_PREFIX))
-    .map(item => ({...item, checked: false}));
+    .map(item => (selected ? {...item, checked: false} : item));
   const rest = state.items.filter(
-    item => !item.id.startsWith(MODEL_PREFIX) && item.id !== THINK,
+    item =>
+      !item.id.startsWith(MODEL_PREFIX) && !(selected && item.id === THINK),
   );
+  const listed = cloud.models.slice(0, MENU_CLOUD_MAX);
+  if (selected && !listed.some(model => model.id === selected.id)) {
+    listed.push(selected);
+  }
   const items: MenuItem[] = [
-    ...(local.length > 0
-      ? local
-      : [{id: LOCAL, title: 'On this phone', icon: 'phone' as const}]),
+    ...(phone.length > 0
+      ? phone
+      : [
+          {
+            id: LOCAL,
+            title: 'On this phone',
+            icon: 'phone' as const,
+            checked: !selected,
+          },
+        ]),
     {
       id: 'publik',
       title: 'publik cloud',
       inline: true,
-      children: [
-        {
-          id: `${CLOUD_PREFIX}${selected.id}`,
-          title: selected.name,
-          subtitle: 'Runs in publik’s cloud',
-          checked: true,
-        },
-      ],
+      children: listed.map(model => ({
+        id: `${CLOUD_PREFIX}${model.id}`,
+        title: model.name,
+        subtitle: 'Runs in publik’s cloud',
+        checked: selected?.id === model.id,
+        disabled: cloud.isLocked(model.id),
+      })),
     },
     ...rest,
   ];
-  return {title: selected.name, items, onSelect};
+  return {title: selected ? selected.name : state.title, items, onSelect};
 }
 
 /** The hook ModelMenu calls on its state. */
@@ -67,7 +90,12 @@ export function usePublikMenu(state: MenuState): MenuState {
   useEffect(
     () =>
       reaction(
-        () => [publikCloud.selectedId, publikCloud.active, publikCloud.models],
+        () => [
+          publikCloud.key,
+          publikCloud.selectedId,
+          publikCloud.active,
+          publikCloud.models,
+        ],
         refresh,
       ),
     [],

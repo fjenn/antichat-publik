@@ -98,10 +98,24 @@ describe('model menu', () => {
     onSelect: jest.fn(),
   };
 
-  it('stays as it is with no cloud model', () => {
+  it('lists the cloud models next to the phone’s model', () => {
     const menu = withCloud(base, mockCloud as any);
     expect(menu.title).toBe('AntiChat');
-    expect(menu.items).toBe(base.items);
+    expect(menu.items.map(i => i.id)).toEqual([
+      'model:smart',
+      'publik',
+      'think',
+      'manage',
+    ]);
+    expect(menu.items[0].checked).toBe(true);
+    expect(menu.items[1].children?.map(i => i.title)).toEqual([
+      'publik Fast',
+      'Claude Sonnet 4.6',
+    ]);
+    menu.onSelect('publik:anthropic/claude-sonnet-4-6');
+    expect(mockCloud.select).toHaveBeenCalledWith(
+      'anthropic/claude-sonnet-4-6',
+    );
   });
 
   it('shows the cloud model in use and the way back', () => {
@@ -114,9 +128,17 @@ describe('model menu', () => {
       'manage',
     ]);
     expect(menu.items[0].checked).toBe(false);
+    expect(menu.items[1].children?.[0].checked).toBe(true);
     menu.onSelect('model:smart');
     expect(mockCloud.deselect).toHaveBeenCalled();
     expect(base.onSelect).toHaveBeenCalledWith('model:smart');
+  });
+
+  it('has no cloud section when not signed in', () => {
+    mockCloud.key = null;
+    const menu = withCloud(base, mockCloud as any);
+    expect(menu.items).toBe(base.items);
+    mockCloud.key = 'pk_test';
   });
 
   it('follows the phone’s model in a private chat', () => {

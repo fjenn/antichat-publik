@@ -11,6 +11,7 @@ describe('publik copy', () => {
       /No account/,
     );
     expect(translate('settings.privacy_.never1')).toBe(PUBLIK_COPY.never1);
+    expect(translate('settings.privacy_.stays1')).toBe(PUBLIK_COPY.stays1);
     expect(translate('settings.privacy_.never2')).toBe(
       'No ads and no tracking',
     );

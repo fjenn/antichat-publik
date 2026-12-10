@@ -9,6 +9,8 @@ import m6 from '../antichat/locales/en.m6.json';
 export const PUBLIK_COPY = {
   footnote: 'Free on this phone. One download of about {{size}} sets it up.',
   footnoteUnknown: 'Free on this phone. One download sets it up.',
+  stays1:
+    'Everything you type and every answer, unless you pick a publik cloud model',
   never1: 'No chats sent to publik, unless you pick a cloud model',
   footer:
     'Signed in with publik, which counts when the app is opened. In airplane mode AntiChat keeps working on this phone. That is the simplest way to check.',
@@ -27,6 +29,7 @@ export function applyPublikCopy(): void {
       ...m6.settings,
       privacy_: {
         ...m6.settings.privacy_,
+        stays1: PUBLIK_COPY.stays1,
         never1: PUBLIK_COPY.never1,
         footer: PUBLIK_COPY.footer,
       },
