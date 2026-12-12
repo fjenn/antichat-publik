@@ -2,6 +2,10 @@
 
 **A free, private ChatGPT-style AI that runs on your phone, iPhone and Android.**
 
+<p align="center">
+  <img src=".assets/antichat-screenshot.png" alt="AntiChat on iPhone: a chat, the model store and connected apps" width="900">
+</p>
+
 This is AntiChat on [publik](https://publikhq.com/antichat): the same app as [fjenn/antichat](https://github.com/fjenn/antichat),
 plus **Sign in with publik** and **publik cloud models**. Local AI stays free and works offline; when a question needs
 more, pick a publik model (Fast, Balanced, Smart, Claude or Gemini) in the model menu and it answers through your
@@ -13,7 +17,7 @@ publik account (new accounts get a 7-day free trial).
 
 AntiChat looks and feels like the chat apps you know, but the AI model runs on the phone itself. No account,
 no subscription, no ads, no tracking, and it keeps working in airplane mode. When you are online, it can also
-search the web and use the apps you connect.
+search the web and work with your apps: Gmail, Outlook, Google Calendar, Slack, Notion and 1,700+ more.
 
 [Privacy policy](https://opena.tech/antichat/privacy) · [Support](https://opena.tech/antichat/support) · [Issues](https://github.com/fjenn/antichat/issues)
 
@@ -27,12 +31,14 @@ search the web and use the apps you connect.
 - **Memory and personalization:** custom instructions and memories, kept on the phone.
 - **Dictation:** speech to text on the device.
 - **Web search** (optional): answers with sources, from several search engines.
-- **Connectors** (optional): Gmail, Calendar, Notion and more through Composio, or your own MCP servers; AntiChat asks before it writes or sends anything.
+- **Connected apps** (optional): Gmail, Outlook, Google Calendar, Drive, Slack, Notion and 1,700+ more through
+  Composio, or your own MCP servers. Ask in plain words ("any new mail from my bank?"); AntiChat asks before it
+  writes or sends anything.
 
 ## Privacy
 
 **publik edition:** the app opens with Sign in with publik and sends publik two usage events (app opened, still
-active every 30 minutes, with no content; Settings > publik > Count app use turns them off). When you pick a publik
+active every 30 minutes, with no content). When you pick a publik
 model, that chat's messages go through publik's servers to the model provider; local models never send your chats
 anywhere.
 
