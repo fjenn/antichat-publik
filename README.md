@@ -12,6 +12,7 @@ more, pick a publik model (Fast, Balanced, Smart, Claude or Gemini) in the model
 publik account (new accounts get a 7-day free trial).
 
 **Download:** [Android APK](https://github.com/fjenn/antichat-publik/releases/latest/download/AntiChat-publik.apk) ·
+[iPhone on TestFlight](https://testflight.apple.com/join/8TDK8nbT) or
 [iPhone IPA](https://github.com/fjenn/antichat-publik/releases/latest/download/AntiChat-publik.ipa) (install with
 [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io)). It installs next to the normal AntiChat.
 
