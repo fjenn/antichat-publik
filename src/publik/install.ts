@@ -10,6 +10,18 @@ export function afterGate(gate: GateResult): void {
     require('../antichat/adapters/connectivity') as typeof import('../antichat/adapters/connectivity');
   const {toast} =
     require('../antichat/ui/primitives') as typeof import('../antichat/ui/primitives');
+  const {getMemoryEngine} =
+    require('../antichat/engine/memory/install') as typeof import('../antichat/engine/memory/install');
+  const {registerRequestProvider} =
+    require('../antichat/engine/prompt/registry') as typeof import('../antichat/engine/prompt/registry');
+  const {createPromptCacheProvider} =
+    require('./promptCache') as typeof import('./promptCache');
+  registerRequestProvider(
+    createPromptCacheProvider({
+      active: () => publikCloud.active && connectivity.online,
+      memoryRevision: () => getMemoryEngine()?.store.revision ?? 0,
+    }),
+  );
   publikCloud
     .start(gate.key, {
       localLoaded: () => {

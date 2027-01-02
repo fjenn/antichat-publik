@@ -24,6 +24,8 @@ src/antichat/ui/settings/SettingsScreen.tsx
 src/publik/__tests__/cloud.test.ts
 src/publik/__tests__/copy.test.ts
 src/publik/__tests__/engine.test.ts
+src/publik/__tests__/install.test.ts
+src/publik/__tests__/promptCache.test.ts
 src/publik/__tests__/publik.test.ts
 src/publik/__tests__/ui.test.tsx
 src/publik/buildFlags.js
@@ -35,6 +37,7 @@ src/publik/engine.ts
 src/publik/index.ts
 src/publik/install.ts
 src/publik/menu.ts
+src/publik/promptCache.ts
 src/publik/publik.ts
 src/publik/PublikGate.tsx
 src/publik/PublikSettingsGroup.tsx
